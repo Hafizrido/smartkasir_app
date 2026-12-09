@@ -98,7 +98,9 @@ class _FormPelangganPageState extends State<FormPelangganPage> {
           );
         }
 
-        setState(() => _isLoadingGps = false);
+        if (mounted) {
+          setState(() => _isLoadingGps = false);
+        }
         return;
       }
 
@@ -118,9 +120,9 @@ class _FormPelangganPageState extends State<FormPelangganPage> {
                 backgroundColor: Colors.red,
               ),
             );
-          }
 
-          setState(() => _isLoadingGps = false);
+            setState(() => _isLoadingGps = false);
+          }
           return;
         }
       }
@@ -135,15 +137,20 @@ class _FormPelangganPageState extends State<FormPelangganPage> {
               backgroundColor: Colors.red,
             ),
           );
-        }
 
-        setState(() => _isLoadingGps = false);
+          setState(() => _isLoadingGps = false);
+        }
         return;
       }
 
+      // Mengambil posisi dengan pengaturan akurasi GPS terbaru
       Position position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+        ),
       );
+
+      if (!mounted) return;
 
       setState(() {
         _latitudeController.text =
@@ -155,20 +162,18 @@ class _FormPelangganPageState extends State<FormPelangganPage> {
         _isLoadingGps = false;
       });
 
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              'Titik GPS berhasil dikunci: (${position.latitude.toStringAsFixed(6)}, ${position.longitude.toStringAsFixed(6)})',
-            ),
-            backgroundColor: const Color(0xFF0D9488),
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Titik GPS berhasil dikunci: (${position.latitude.toStringAsFixed(6)}, ${position.longitude.toStringAsFixed(6)})',
           ),
-        );
-      }
+          backgroundColor: const Color(0xFF0D9488),
+        ),
+      );
     } catch (e) {
-      setState(() => _isLoadingGps = false);
-
       if (mounted) {
+        setState(() => _isLoadingGps = false);
+
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Gagal mengambil koordinat GPS: $e'),

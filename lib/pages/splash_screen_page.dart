@@ -1,3 +1,4 @@
+
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'main_navigation_page.dart';
@@ -11,10 +12,8 @@ class SplashScreenPage extends StatefulWidget {
       _SplashScreenPageState();
 }
 
-class _SplashScreenPageState
-    extends State<SplashScreenPage> {
-
-  // Durasi hitung mundur 5 detik
+class _SplashScreenPageState extends State<SplashScreenPage> {
+  // Durasi hitung mundur 10 detik
   int _durasiDetik = 10;
 
   // Variabel timer
@@ -64,12 +63,10 @@ class _SplashScreenPageState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF1E3A8A),
-
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-
             // LOGO APLIKASI
             Container(
               padding: const EdgeInsets.all(24),
@@ -78,7 +75,7 @@ class _SplashScreenPageState
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.2),
+                    color: Colors.black.withValues(alpha: 0.2),
                     blurRadius: 15,
                     offset: const Offset(0, 5),
                   ),

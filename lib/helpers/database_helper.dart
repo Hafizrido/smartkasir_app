@@ -600,9 +600,30 @@ class DatabaseHelper {
     return await db.delete('produk', where: 'id = ?', whereArgs: [id]);
   }
 
+  
   Future<int> countProduk() async {
     final db = await instance.database;
     final result = await db.rawQuery('SELECT COUNT(*) as total FROM produk');
     return Sqflite.firstIntValue(result) ?? 0;
+  }
+
+  // Mengambil daftar produk terlaris
+  Future<List<Map<String, dynamic>>> getTopProdukTerlaris({
+    int limit = 5,
+  }) async {
+    final db = await instance.database;
+
+    final result = await db.rawQuery('''
+      SELECT
+        nama_produk,
+        SUM(jumlah_qty) AS total_qty,
+        SUM(subtotal) AS total_omzet
+      FROM detail_transaksi
+      GROUP BY id_produk, nama_produk
+      ORDER BY total_qty DESC, total_omzet DESC
+      LIMIT ?
+    ''', [limit]);
+
+    return result;
   }
 }
